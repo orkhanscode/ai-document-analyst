@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useSession } from '@/hooks/useSession'
 import { AuthPage } from '@/pages/AuthPage'
-import { AccountPage } from '@/pages/AccountPage'
+import { ChatWorkspace } from '@/pages/ChatWorkspace'
+import { chatGateway } from '@/lib/chat-gateway'
+import { supabase } from '@/lib/supabase'
 
 function App() {
   const { session, error } = useSession()
@@ -13,7 +15,7 @@ function App() {
       <Routes>
         <Route path="/login" element={session ? <Navigate to="/chats" replace /> : <AuthPage key="login" mode="login" />} />
         <Route path="/signup" element={session ? <Navigate to="/chats" replace /> : <AuthPage key="signup" mode="signup" />} />
-        <Route path="/chats" element={session ? <AccountPage key={session.user.id} session={session} /> : <Navigate to="/login" replace />} />
+        <Route path="/chats/:threadId?" element={session ? <ChatWorkspace key={session.user.id} gateway={chatGateway} email={session.user.email || "Analyst"} signOut={async () => { const { error } = await supabase.auth.signOut({ scope: "local" }); if (error) throw error }} /> : <Navigate to="/login" replace />} />
         <Route path="*" element={<Navigate to={session ? '/chats' : '/login'} replace />} />
       </Routes>
     </BrowserRouter>

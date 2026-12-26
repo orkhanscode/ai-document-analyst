@@ -1,0 +1,78 @@
+[
+  {
+    "id": "apple-services",
+    "question": "How does Apple describe its Services business in its fiscal 2025 filing?",
+    "expected_tickers": [
+      "AAPL"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "microsoft-cloud",
+    "question": "What risks does Microsoft report for cloud services in fiscal 2025?",
+    "expected_tickers": [
+      "MSFT"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "nvidia-revenue",
+    "question": "What drove NVIDIA revenue growth in fiscal 2025?",
+    "expected_tickers": [
+      "NVDA"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "amazon-segments",
+    "question": "What business segments does Amazon report for 2025?",
+    "expected_tickers": [
+      "AMZN"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "alphabet-revenue",
+    "question": "What revenue sources does Alphabet describe for 2025?",
+    "expected_tickers": [
+      "GOOGL"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "apple-total",
+    "question": "What total net sales does Apple report for fiscal 2025?",
+    "expected_tickers": [
+      "AAPL"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "nvidia-concentration",
+    "question": "How does NVIDIA describe customer concentration in its fiscal 2025 filing?",
+    "expected_tickers": [
+      "NVDA"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "microsoft-ai",
+    "question": "What does Microsoft say about AI infrastructure in fiscal 2025?",
+    "expected_tickers": [
+      "MSFT"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": "missing-period",
+    "question": "Using only the available filings, what total revenue did Apple report in fiscal 2030?",
+    "expected_tickers": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "unsupported-proof",
+    "question": "Do the available filings prove generative AI caused improved margins across all five companies?",
+    "expected_tickers": [],
+    "expected_refusal": true
+  }
+]

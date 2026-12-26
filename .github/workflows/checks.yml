@@ -1,0 +1,35 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://example.supabase.co
+      SUPABASE_ANON_KEY: test
+      SUPABASE_SERVICE_ROLE_KEY: test
+      DATABASE_URL: postgresql://test:test@localhost/test
+      OPENAI_API_KEY: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.14.0'
+          python-version: '3.13'
+      - run: uv sync --project backend --frozen
+      - run: uv run --project backend ruff check backend/app backend/ingest backend/evals
+      - run: uv run --project backend pytest -q backend/tests
+  frontend:
+    runs-on: ubuntu-latest
+    env:
+      VITE_API_BASE_URL: http://localhost:8000
+      VITE_SUPABASE_URL: https://example.supabase.co
+      VITE_SUPABASE_ANON_KEY: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable && corepack prepare pnpm@10.7.0 --activate
+      - run: pnpm --dir frontend install --frozen-lockfile
+      - run: pnpm --dir frontend build
+      - run: pnpm --dir frontend lint

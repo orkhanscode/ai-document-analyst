@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 import json
 import shutil
 import time
@@ -6,13 +7,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib import request
 
-
 # Params: edit these, then run `uv run data/download.py`
-USER_AGENT = "AI Document Analyst your.email@example.com"
+USER_AGENT = "AI Document Analyst (Orkhan Suleymanov; orkhanss@hotmail.com)"
 TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
-FILINGS_PER_COMPANY = 5
+FILINGS_PER_COMPANY = 1
+TARGET_YEARS = {"2025"}
 OUTPUT_DIR = Path(__file__).resolve().parent / "downloads"
-CLEAR_OUTPUT_DIR = True
+CLEAR_OUTPUT_DIR = False
 
 COMPANY_CIKS = {
     "AAPL": "0000320193",
@@ -48,12 +49,7 @@ def download_filings() -> dict:
         shutil.rmtree(OUTPUT_DIR)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    target_years = {
-        str(year)
-        for year in range(
-            datetime.now(UTC).year - FILINGS_PER_COMPANY, datetime.now(UTC).year
-        )
-    }
+    target_years = TARGET_YEARS
     manifest = {
         "source": "SEC EDGAR",
         "generated_at_utc": datetime.now(UTC).isoformat(),

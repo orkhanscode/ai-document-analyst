@@ -46,6 +46,8 @@ An internal chatbot — call it **AI Document Analyst** — where any Solomon an
 
 ## Example analyst questions
 
+The current implementation retains only five filings in the 2025 folder. The multi-year questions below remain target workflows; the assistant must refuse conclusions that require missing periods.
+
 The current sample corpus contains 10-K filings for Apple, Amazon, Alphabet, Microsoft, and NVIDIA across fiscal years 2021–2025. The bot should be able to handle questions like these with cited answers and underlying passages:
 
 1. Across Apple's 2021–2025 10-Ks, how did the revenue mix between iPhone, Services, Mac, iPad, and Wearables change, and which category appears to have contributed most to any mix shift?
